@@ -523,6 +523,7 @@ the complete examples in the [x402 Reference](/x402/reference).
 |-------|-------|-----|
 | `401 Unauthorized` | Expired or invalid JWT, or no JWT where a key is required | Generate a fresh token (check `exp` claim) |
 | `403` with `free_tier_exhausted` | Your free credits are used up | [Top up credits and add your API key](/x402/facilitators/pricing#when-your-free-credits-run-out) |
+| `403` with `free_tier_exhausted: Today's free allowance` | The network's [daily limit without an API key](/x402/facilitators/pricing#daily-limit-without-an-api-key) is used up; it resets at 00:00 UTC | Wait for the reset, or [top up credits and add your API key](/x402/facilitators/pricing#when-your-free-credits-run-out) |
 | Failed to parse key | Secret not valid PKCS#8/DER | Ensure you stripped the `payai_sk_` prefix and the remaining string is valid base64 |
 | Signature verification failed | Wrong key or corrupted secret | Verify your API Key ID and Secret match the [merchant dashboard](https://merchant.payai.network/?payai_campaign=docs-auth) |
 

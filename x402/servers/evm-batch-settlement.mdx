@@ -165,6 +165,7 @@ Sweeps are different: a `settle` request sweeps whatever is owed now, so it has 
 | `403 invalid_scheme` | The network is not enabled for batch settlement. |
 | `429 batch_deposit_rate_limited` or `batch_claim_rate_limited` | Respect `Retry-After`. |
 | `free_tier_exhausted` | Your free credits ran out. [Top up and add an API key](/x402/facilitators/pricing#when-your-free-credits-run-out), or relay the transaction yourself. |
+| `free_tier_exhausted: Today's free allowance` | The network's [daily limit without an API key](/x402/facilitators/pricing#daily-limit-without-an-api-key) is used up until 00:00 UTC. Wait, [top up and add an API key](/x402/facilitators/pricing#when-your-free-credits-run-out), or relay the transaction yourself. |
 | `409 duplicate_settlement` | The same leg is in flight; wait and retry. |
 | `settlement_pending` | Non-terminal; retry the identical payload to reconcile. |
 
