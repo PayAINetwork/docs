@@ -116,7 +116,7 @@ The allowance follows normal use. Each day it is set to about twice the typical 
 When the allowance is used up, the facilitator stops settling new payments without an API key on that network until 00:00 UTC, even if your wallet still has free credits. The error message starts with `free_tier_exhausted: Today's free allowance` and includes a top-up link.
 
 - To keep settling right away, [top up and add an API key](#when-your-free-credits-run-out). Payments settled with an API key never count toward the daily allowance and are never refused by it.
-- Wallets that were already using free credits before the daily allowance launched are not refused by it.
+- Wallets that were already using free credits before December 3, 2026 (UTC) are not refused by it.
 - Testnets are not affected.
 
 Check the allowance for a network with `GET /free-credits?payTo=<address>&network=<caip2>`; see `dailyAllowance` above.
