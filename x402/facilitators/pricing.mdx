@@ -13,6 +13,7 @@ Start with 1,000 free credits. No sign-up or API key needed. When they run out, 
 
     - No sign-up or API key needed
     - Covers ordinary payments and public batch settlement
+    - Without an API key, a [daily limit](#daily-limit-without-an-api-key) per network applies
     - Testnets are always free
   </Card>
   <Card title="Pay as you go" icon="coins">
@@ -96,9 +97,29 @@ Check whether a wallet still has free credits. Anyone can look up any wallet, so
 curl "https://facilitator.payai.network/free-credits?payTo=<address>&network=<caip2>"
 ```
 
+With `network` given, the answer can also include `dailyAllowance`, the band for that network's [daily limit](#daily-limit-without-an-api-key) and when it resets:
+
+```json
+{ "status": "available", "dailyAllowance": { "status": "low", "resetsAt": "2026-12-08T00:00:00.000Z" } }
+```
+
 <Note>
   Free credits are tracked per receiving wallet, and per account when you use an API key. Very high-volume shared hosts may be asked to use an API key sooner.
 </Note>
+
+## Daily limit without an API key
+
+Payments settled without an API key share a daily free allowance on each network. It resets at 00:00 UTC. It protects the free tier from people who create new wallets and sites over and over to collect free credits each time.
+
+The allowance follows normal use. Each day it is set to about twice the typical day's free use on that network over the last four weeks, within fixed minimum and maximum values. Days when the allowance ran out are left out of that typical day, so it cannot be pushed up by draining it.
+
+When the allowance is used up, the facilitator stops settling new payments without an API key on that network until 00:00 UTC, even if your wallet still has free credits. The error message starts with `free_tier_exhausted: Today's free allowance` and includes a top-up link.
+
+- To keep settling right away, [top up and add an API key](#when-your-free-credits-run-out). Payments settled with an API key never count toward the daily allowance and are never refused by it.
+- Wallets that were already using free credits before December 3, 2026 (UTC) are not refused by it.
+- Testnets are not affected.
+
+Check the allowance for a network with `GET /free-credits?payTo=<address>&network=<caip2>`; see `dailyAllowance` above.
 
 ## Need help?
 
