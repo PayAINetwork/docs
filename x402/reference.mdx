@@ -285,11 +285,15 @@ Settlement is performed by calling the `transferWithAuthorization` function on t
 
 ### 6.2 Exact Scheme on Solana (SVM)
 
-On Solana, the "exact" scheme uses a partially-signed transaction (base64-encoded in the payment payload) that includes a **TransferChecked** instruction plus compute-budget instructions. Facilitators expect a specific instruction order and enforce limits on compute units and priority fee.
+On Solana, the "exact" scheme uses a partially-signed transaction (base64-encoded in the payment payload) that includes a **TransferChecked** instruction and compute-budget settings. Facilitators expect a specific instruction order and enforce limits on compute units and priority fee.
 
 #### 6.2.1 Expected Transaction Structure
 
-Instructions must appear in this order:
+The layout depends on the transaction version. The facilitator lists the versions it accepts in `extra.transactionVersions` for each Solana entry in `/supported`. If the field is missing, use version 0. When both sides support version 1, `@x402/svm` uses it.
+
+**Version 1** carries the compute-unit limit and priority fee in the transaction config, so it has no `SetComputeUnitLimit` or `SetComputeUnitPrice` instructions. The first instruction is **TransferChecked**.
+
+**Version 0** instructions must appear in this order:
 
 1. **SetComputeUnitLimit** — set the transaction compute unit limit
 2. **SetComputeUnitPrice** — set the priority fee (in microlamports per compute unit)

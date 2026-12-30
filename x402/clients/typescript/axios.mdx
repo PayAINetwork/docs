@@ -63,6 +63,15 @@ onchain reads, which enables gas-sponsoring extensions:
 EVM_RPC_URL=
 ```
 
+<Note>
+  The code below needs both keys, and it pays with the first option the server
+  offers that it supports. The [Express](/x402/servers/typescript/express) and
+  [Hono](/x402/servers/typescript/hono) quickstarts list Base Sepolia first, so
+  they are paid there even when `SVM_PRIVATE_KEY` is set. To pay on Solana only,
+  remove `evmSigner` and every `eip155:*` registration from `index.ts`.
+  `EVM_PRIVATE_KEY` is then not needed.
+</Note>
+
 ### Step 3: Preview the client code
 
 Create `index.ts`: It loads your env, builds an `x402Client` and registers the exact and `upto` EVM schemes plus exact SVM, wraps Axios with `wrapAxiosWithPayment`, calls your endpoint, and prints the parsed payment result via `x402HTTPClient.parsePaymentResult`.
