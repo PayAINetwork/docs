@@ -58,6 +58,21 @@ EVM_ADDRESS=0x...   # EVM wallet address to receive payments
 SVM_ADDRESS=...    # Solana wallet address to receive payments
 ```
 
+<Note>
+  For Solana payments, the `SVM_ADDRESS` wallet must already have a USDC token
+  account on the network you use. The payment does not create it, and verification
+  fails without it. To create one on devnet, use a setup keypair with devnet SOL:
+
+  ```bash
+  spl-token create-account 4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU \
+    --owner YOUR_SOLANA_WALLET \
+    --fee-payer /path/to/setup-keypair.json \
+    --url devnet
+  ```
+
+  For Mainnet, see [Prepare the merchant account](/x402/solana-mainnet-express#prepare-the-merchant-account).
+</Note>
+
 <Tip>`@payai/facilitator` automatically connects to the PayAI facilitator — no URL configuration needed.</Tip>
 
 ### Step 3: Preview the server code
